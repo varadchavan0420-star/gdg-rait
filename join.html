@@ -7,17 +7,22 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<style>#auth label{display:block;font-weight:700;margin-top:14px}#auth input,#auth select{display:block;width:100%;margin:4px 0 0;border:3px solid var(--ink);border-radius:12px;padding:10px;font:inherit;background:#fff}#pf .btn{margin-top:18px}[hidden]{display:none}</style>
 </head>
 <body data-page="join">
 <header></header>
 <main>
-<section class="hero"><div class="wrap"><p class="label"><span class="tag bg-blue">Your next chapter</span></p><h2>Join GDG RAIT.</h2><p>Online sign-up with Google is opening soon.</p></div></section><section><div class="wrap"><div class="grid">
+<section class="hero"><div class="wrap"><p class="label"><span class="tag bg-blue">Your next chapter</span></p><h2>Join GDG RAIT.</h2><p>Create your member profile with your Google account.</p></div></section>
+<section><div class="wrap"><div class="grid">
 <div class="box bg-blue"><h3>1. Sign up</h3><p>Create your free profile right here on our RAIT GDG site.</p></div>
 <div class="box bg-yellow"><h3>2. Join the chat</h3><p>Hop into our community group to hear about events first.</p></div>
-<div class="box bg-green"><h3>3. Register for an event</h3><p>Pick an upcoming one and register in one click.</p></div></div><p style="margin:30px 0"><button class="btn y" disabled>Sign in with Google (coming soon)</button></p><div class="row" id="socials"></div></div></section>
+<div class="box bg-green"><h3>3. Register for an event</h3><p>Pick an upcoming one and register in one click.</p></div></div><div class="box" id="auth" style="max-width:520px;margin-top:34px"><p>Loading…</p></div><p id="msg" role="status" style="margin:14px 0;font-weight:700"></p><div class="row" id="socials"></div></div></section>
 </main>
 <footer></footer>
 <script src="data.js"></script>
 <script src="app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="https://accounts.google.com/gsi/client"></script>
+<script src="join.js"></script>
 </body>
 </html>

@@ -68,3 +68,5 @@ if (page === "home") {
   };
   tick(); setInterval(tick, 1000);
 }
+const foot = $("footer .wrap");
+if (foot) foot.insertAdjacentHTML("beforeend", '<p style="margin-top:16px"><a href="privacy.html">Privacy</a></p>');
