@@ -1,14 +1,25 @@
 // ALL website content lives here. Replace the samples, set sample:false on real items.
 const SITE = {
   // Paste real links. An empty link shows as "soon".
-  links: { WhatsApp:"", Discord:"", LinkedIn:"", Instagram:"", GitHub:"", YouTube:"" },
+  links: { WhatsApp:"", LinkedIn:"https://www.linkedin.com/company/developer-student-club-rait", Instagram:"https://www.instagram.com/gdg.rait", YouTube:"" },
 
-  // type: "Workshop" or "Competition". Times are India time. Live/Upcoming/Past is automatic.
+  // type: "Workshop", "Competition", "Speaker session" or "Event". Times are India time.
+  // noTime:true shows only the date. Source: official GDG on Campus RAIT page.
   events: [
-    {type:"Workshop", title:"Build Your First Web App", venue:"Campus, Seminar Hall", start:"2026-12-19T16:00+05:30", end:"2026-12-19T18:00+05:30", about:"A friendly place to start building.", sample:true},
-    {type:"Competition", title:"Campus Build Day", venue:"Campus", start:"2027-01-16T09:00+05:30", end:"2027-01-16T18:00+05:30", about:"Make something with a new team.", sample:true},
-    {type:"Workshop", title:"Intro to Git and GitHub", venue:"Campus", start:"2026-10-10T16:00+05:30", end:"2026-10-10T18:00+05:30", about:"Version control from zero.", sample:true}
+    {type:"Workshop", title:"Prompt. Build. Ship.", venue:"", start:"2026-09-12T10:00+05:30", end:"2026-09-12T17:00+05:30", noTime:true, about:"AI-powered web development workshop."},
+    {type:"Speaker session", title:"Speaker Session with Mr. Gaurav Jagavkar", venue:"RAIT, Nerul", start:"2026-03-06T11:00+05:30", end:"2026-03-06T18:00+05:30", about:"An Architect Manager at Google on career growth, problem-solving and leadership."},
+    {type:"Competition", title:"RAIT CTF", venue:"RAIT, Navi Mumbai", start:"2026-01-31T10:00+05:30", end:"2026-02-01T19:00+05:30", about:"National-level Capture The Flag, co-organised by GDG RAIT."},
+    {type:"Event", title:"Tech Winter Break", venue:"", start:"2024-12-22T10:00+05:30", end:"2024-12-22T17:00+05:30", noTime:true, about:"GDG on Campus RAIT winter event."},
+    {type:"Workshop", title:"Build With AI", venue:"Online", start:"2024-11-09T10:00+05:30", end:"2024-11-09T17:00+05:30", about:"Hands-on AI with Gemini 1.5."},
+    {type:"Competition", title:"Hacktoberfest 2024", venue:"RAIT, Nerul", start:"2024-10-05T09:30+05:30", end:"2024-10-06T17:00+05:30", about:"Two days of open-source contribution and team coding challenges."},
+    {type:"Workshop", title:"Cyber Security Workshop", venue:"RAIT, Nerul", start:"2024-09-29T10:00+05:30", end:"2024-09-29T17:00+05:30", about:"Hands-on web security and cybercrime basics."}
   ],
+
+  // Shown in the top box when no real upcoming event is listed above.
+  nextDate: "2027-01-08T16:00+05:30",
+
+  // Numbers in the stats strip.
+  stats: {upcoming:"0", hosted:"7+", workshops:"3+", team:"10+"},
 
   // tag examples: Web, App, AI & ML. link can stay empty.
   projects: [
@@ -19,13 +30,9 @@ const SITE = {
 
   // group: "Leadership", "Joint Core", "Core team" or "Member". photo example: "photos/asha.jpg"
   team: [
-    {name:"Name Surname", group:"Leadership", role:"President", photo:"", linkedin:"", github:"", sample:true},
-    {name:"Name Surname", group:"Leadership", role:"Vice President", photo:"", linkedin:"", github:"", sample:true},
-    {name:"Name Surname", group:"Leadership", role:"Faculty Coordinator", photo:"", linkedin:"", github:"", sample:true},
-    {name:"Name Surname", group:"Joint Core", role:"Tech", photo:"", linkedin:"", github:"", sample:true},
-    {name:"Name Surname", group:"Joint Core", role:"Design", photo:"", linkedin:"", github:"", sample:true},
-    {name:"Name Surname", group:"Joint Core", role:"Events", photo:"", linkedin:"", github:"", sample:true},
-    {name:"Name Surname", group:"Core team", role:"Marketing", photo:"", linkedin:"", github:"", sample:true},
-    {name:"Name Surname", group:"Member", role:"Member", photo:"", linkedin:"", github:"", sample:true}
+    {name:"Kritika Negi", group:"Leadership", role:"On Campus Lead", photo:"", linkedin:""},
+    {name:"Akshat Jalan", group:"Leadership", role:"Organizer", photo:"", linkedin:""},
+    {name:"Pranav Kumar", group:"Leadership", role:"Organizer", photo:"", linkedin:""},
+    {name:"Shreya Vojjala", group:"Leadership", role:"Organizer", photo:"", linkedin:""}
   ]
 };
