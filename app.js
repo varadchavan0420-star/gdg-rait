@@ -11,7 +11,7 @@ const byStart = (a,b) => new Date(a.start) - new Date(b.start);
 
 const page = document.body.dataset.page;
 const NAV = [["index.html","Home","home"],["projects.html","Projects","projects"],["team.html","Team","team"],["competitions.html","Competitions","competitions"],["workshops.html","Workshops","workshops"]];
-put("header", `<div class="wrap"><a class="brand" href="index.html">GDG on Campus<small>Ramrao Adik Institute of Technology (RAIT)</small></a>
+put("header", `<div class="wrap"><a class="brand" href="index.html" style="display:flex;gap:10px;align-items:center"><img src="logo.png" alt="" width="44" height="44" style="border-radius:10px"><span>GDG on Campus<small>Ramrao Adik Institute of Technology (RAIT)</small></span></a>
 <nav>${NAV.map(([h,t,k]) => `<a href="${h}"${k===page?' aria-current="page"':""}>${t}</a>`).join("")}<a class="btn y" href="join.html">Join GDG</a></nav></div>`);
 
 const socials = Object.entries(SITE.links).map(([n,u]) => safe(u) ? `<a class="btn" href="${safe(u)}" target="_blank" rel="noopener">${n}</a>` : `<span class="tag">${n}: soon</span>`).join("");
@@ -70,3 +70,4 @@ if (page === "home") {
 }
 const foot = $("footer .wrap");
 if (foot) foot.insertAdjacentHTML("beforeend", '<p style="margin-top:16px"><a href="privacy.html">Privacy</a></p>');
+document.head.insertAdjacentHTML("beforeend", '<link rel="icon" type="image/png" href="logo.png">');

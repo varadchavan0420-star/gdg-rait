@@ -1,7 +1,7 @@
 // ALL website content lives here. Replace the samples, set sample:false on real items.
 const SITE = {
   // Paste real links. An empty link shows as "soon".
-  links: { WhatsApp:"", LinkedIn:"https://www.linkedin.com/company/developer-student-club-rait", Instagram:"https://www.instagram.com/gdg.rait", YouTube:"" },
+  links: { WhatsApp:"https://chat.whatsapp.com/JAaFELYdvmQInaFJqO2IHr", LinkedIn:"https://www.linkedin.com/company/developer-student-club-rait", Instagram:"https://www.instagram.com/gdg.rait", "GDG India on YouTube":"https://youtube.com/@gdgindia" },
 
   // type: "Workshop", "Competition", "Speaker session" or "Event". Times are India time.
   // noTime:true shows only the date. Source: official GDG on Campus RAIT page.
