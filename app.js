@@ -60,14 +60,62 @@ if (page === "home") {
     const e = SITE.events.filter(e => status(e) !== "past").sort(byStart)[0];
     const target = new Date(e ? e.start : SITE.nextDate);
     const s = Math.floor((target - Date.now())/1000);
-    const clock = s > 0 ? `${Math.floor(s/86400)}d ${Math.floor(s/3600)%24}h ${Math.floor(s/60)%60}m ${s%60}s` : e ? "Happening now" : "Date to be announced";
-    put("#next", `<span class="tag">Upcoming event</span>
-    ${e ? `<h3 style="margin:12px 0 4px">${esc(e.title)}</h3><p>${esc(e.venue)} · ${when(e)}</p>` : ""}
-    <p style="font:800 2rem 'Bricolage Grotesque',sans-serif;margin-top:10px">${clock}</p>
-    ${!e && s > 0 ? "<p>Tentative date</p>" : ""}`);
+    const parts = [[Math.floor(s/86400),"Days"],[Math.floor(s/3600)%24,"Hours"],[Math.floor(s/60)%60,"Mins"],[s%60,"Secs"]];
+    const clock = s > 0 ? `<div class="clock">${parts.map(([n,l],i) => `<div class="${colour(i)}"><b>${String(n).padStart(2,"0")}</b>${l}</div>`).join("")}</div>`
+      : `<h3>${e ? "Happening now" : "Date to be announced"}</h3>`;
+    // Build the ticket once; afterwards only the numbers change, so animations are not restarted.
+    const key = (e ? e.title : "") + (s > 0) + (e ? status(e) : "");
+    const box = $("#next");
+    if (box.dataset.key === key) { box.querySelectorAll(".clock b").forEach((b,i) => b.textContent = String(parts[i][0]).padStart(2,"0")); return; }
+    box.dataset.key = key;
+    put("#next", `<div class="blob"></div><div class="dot"></div>
+    <div class="box ticket"><span class="tag">Upcoming event</span>
+    <h3>${e ? esc(e.title) : "Something new is coming"}</h3><p>${e ? esc(e.venue)+" · "+when(e) : "Stay tuned. Details will be announced soon."}</p>
+    ${clock}${!e && s > 0 ? '<p class="note">Tentative date</p>' : ""}
+    <a class="btn y" href="join.html">Join GDG to stay updated</a></div>
+    <span class="badge bg-green">Beginners welcome</span><span class="badge bg-red">Free to join</span>`);
   };
+  $("#next").className = "stage";
   tick(); setInterval(tick, 1000);
 }
 const foot = $("footer .wrap");
 if (foot) foot.insertAdjacentHTML("beforeend", '<p style="margin-top:16px"><a href="privacy.html">Privacy</a></p>');
 document.head.insertAdjacentHTML("beforeend", '<link rel="icon" type="image/png" href="logo.png">');
+document.head.insertAdjacentHTML("beforeend", `<style>
+.stage{position:relative;padding:44px 0}
+.ticket{position:relative;z-index:1;padding:28px;border-left-width:18px;border-left-color:var(--red);transform:rotate(1.5deg)}
+.ticket h3{font-size:1.7rem;margin:14px 0 4px}
+.ticket .btn{margin-top:18px}
+.ticket .note{font-size:.85rem;margin-top:8px}
+.clock{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+.clock div{border:3px solid var(--ink);border-radius:14px;text-align:center;padding:8px 2px;font-size:.75rem;font-weight:700}
+.clock b{display:block;font:800 clamp(1.5rem,3vw,2.1rem) 'Bricolage Grotesque',sans-serif}
+.blob,.dot{position:absolute;border:3px solid var(--ink);border-radius:50%}
+.blob{width:250px;height:250px;background:#d6e4ff;top:-14px;right:0}
+.dot{width:110px;height:110px;background:var(--yellow);bottom:0;left:-10px}
+.badge{position:absolute;z-index:2;border:3px solid var(--ink);border-radius:99px;box-shadow:4px 4px 0 var(--ink);padding:5px 16px;font-weight:700;font-size:.9rem}
+.badge.bg-green{top:22px;right:-6px;transform:rotate(7deg)}
+.badge.bg-red{bottom:22px;right:14px;transform:rotate(-6deg)}
+</style>`);
+// Animated background behind every page: drifting grid and floating shapes.
+const shapes = [[3,14,38,"blue",11],[14,72,22,"red",9],[24,34,16,"yellow",8],[34,88,34,"green",13],[46,8,20,"red",10],[49,58,26,"blue",12],[58,28,18,"green",8],[68,80,30,"yellow",11],[76,12,24,"blue",9],[84,48,40,"red",14],[92,24,20,"yellow",10],[95,76,28,"green",12]];
+document.body.insertAdjacentHTML("afterbegin", '<div class="bg-grid" aria-hidden="true"></div><div class="shapes" aria-hidden="true">' +
+  shapes.map(([x,y,s,c,t],i) => `<i class="bg-${c}" style="left:${x}%;top:${y}%;width:${s}px;height:${s}px;border-radius:${i%3===1?"7px":"50%"};animation-duration:${t}s;animation-delay:-${i*1.7}s"></i>`).join("") + '</div>');
+document.head.insertAdjacentHTML("beforeend", `<style>
+.bg-grid,.shapes{position:fixed;pointer-events:none;z-index:-1}
+.shapes{inset:0;overflow:hidden}
+.bg-grid{inset:-28px 0 0 -28px;background-image:linear-gradient(#e4eaf5 1px,transparent 1px),linear-gradient(90deg,#e4eaf5 1px,transparent 1px);background-size:28px 28px;animation:grid 6s linear infinite}
+.shapes i{position:absolute;border:3px solid var(--ink);opacity:.6;animation:float ease-in-out infinite alternate}
+.hero{background-image:none}
+.mist{background:rgba(222,233,255,.55)}
+.yellow{background:rgba(251,188,5,.88)}
+.blob{animation:float 7s ease-in-out infinite alternate}
+.dot{animation:float 5s ease-in-out -2s infinite alternate}
+.badge{animation:bob 3s ease-in-out infinite alternate}
+.badge.bg-red{animation-delay:-1.5s}
+@keyframes grid{to{transform:translate(28px,28px)}}
+@keyframes float{from{transform:translate(0,0) rotate(0)}to{transform:translate(30px,-60px) rotate(70deg)}}
+@keyframes bob{to{translate:0 -9px}}
+@media (max-width:760px){.shapes i:nth-child(even){display:none}}
+@media (prefers-reduced-motion:reduce){.bg-grid,.shapes i,.blob,.dot,.badge{animation:none}}
+</style>`);
