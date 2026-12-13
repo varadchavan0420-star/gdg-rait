@@ -119,3 +119,30 @@ document.head.insertAdjacentHTML("beforeend", `<style>
 @media (max-width:760px){.shapes i:nth-child(even){display:none}}
 @media (prefers-reduced-motion:reduce){.bg-grid,.shapes i,.blob,.dot,.badge{animation:none}}
 </style>`);
+
+// Right-side visual for the Team and Projects headings. No other page is affected.
+if (page === "team" || page === "projects") {
+  const hero = $(".hero"), wrap = $(".hero .wrap");
+  hero.classList.add("has-art");
+  const art = document.createElement("div");
+  art.className = "art art-" + page;
+  art.setAttribute("aria-hidden", "true");
+
+  if (page === "team") {
+    // Uses the Leadership entries in data.js; a photo added there shows up here too.
+    const spots = [[140,6,180],[12,34,120],[328,34,120],[0,160,88],[372,160,88]];
+    const lead = group("Leadership").slice(0, spots.length);
+    art.innerHTML = lead.map((m,i) => { const [x,y,s] = spots[i];
+      return `<div class="av ${colour([1,0,2,3,0][i])}" style="left:${x}px;top:${y}px;width:${s}px;height:${s}px;font-size:${s*.3}px;z-index:${i?1:2}">${m.photo?`<img src="${esc(m.photo)}" alt="">`:esc(initials(m.name))}</div>`;
+    }).join("") + (lead[0] ? `<span class="tag role">${esc(lead[0].role)}</span>` : "");
+    wrap.appendChild(art);
+  } else {
+    art.innerHTML = '<div class="bar"><i class="bg-red"></i><i class="bg-yellow"></i><i class="bg-green"></i></div><pre><span></span><b>▌</b></pre>';
+    wrap.appendChild(art);
+    const out = art.querySelector("span");
+    const code = 'const club = "GDG RAIT";\n\nfunction build(idea) {\n  return ship(idea, club);\n}\nbuild("your project");';
+    if (matchMedia("(prefers-reduced-motion:reduce)").matches) out.textContent = code;
+    else { let n = 0; (function type(){ out.textContent = code.slice(0, ++n);
+      setTimeout(() => { if (n >= code.length) n = 0; type(); }, n < code.length ? 45 : 4000); })(); }
+  }
+}
